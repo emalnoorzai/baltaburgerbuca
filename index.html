@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balta Burger · İzmir Buca — Orman Lezzetleri</title>
+  <meta name="description" content="Balta Burger İzmir Buca Barınağı. Marine edilmiş ev yapımı köfteler, közlenmiş orman lezzetleri, özel Balta sosları ve komisyonsuz WhatsApp siparişi." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Local SEO Restaurant Schema -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Balta Burger - İzmir Buca",
+      "servesCuisine": "Gourmet Burgers",
+      "priceRange": "₺₺",
+      "telephone": "+905016243535",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Menderes Mah., Menderes Cd. 64/b",
+        "addressLocality": "Buca",
+        "addressRegion": "İzmir",
+        "postalCode": "35000",
+        "addressCountry": "TR"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- =========================================================
+       PRELOADER
+  ========================================================== -->
+  <div id="preloader" class="preloader" aria-label="Yükleniyor">
+    <div class="preloader-glow" aria-hidden="true"></div>
+    <div class="preloader-orbs" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+    <div class="preloader-inner">
+      <p class="preloader-eyebrow">İZMİR · BUCA BARINAĞI</p>
+      <h1 class="preloader-brand">BALTA BURGER</h1>
+      <p class="preloader-tagline">ORMAN LEZZETLERİ · GERÇEK ATEŞ</p>
+      <div class="preloader-bar"><span class="preloader-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MINIMAL TOP NAVBAR
+  ========================================================== -->
+  <header class="navbar" id="navbar">
+    <a href="#hero" class="nav-brand" aria-label="Balta Burger Ana Sayfa">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+          <path d="M18.5 3.5L24.5 9.5C21.2 13.5 17 15.2 13.5 13.5L6.5 23.5L4 21L11.5 10.8C10.5 7.8 13.2 4.5 18.5 3.5Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>BALTA BURGER</strong>
+        <small>İZMİR · BUCA</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Ana Menü">
+      <a href="#hero">Vitrin</a>
+      <a href="#catalog">Tüm Menü</a>
+      <a href="#story">Barınak</a>
+      <a href="#order-cta">İletişim</a>
+    </nav>
+
+    <div class="nav-actions">
+      <span class="status-pill" id="liveStatusPill" title="Buca Şubesi Canlı Durum">
+        <span class="status-dot"></span>
+        <span id="liveStatusText">11:00 – 02:00</span>
+      </span>
+      <button class="btn-primary btn-compact" id="navOrderBtn" type="button">
+        Sipariş Ver
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       FULL-SCREEN 2.5D HERO STAGE (100vh)
+  ========================================================== -->
+  <main>
+    <section id="hero" class="hero-stage" aria-label="Balta Burger 2.5D Vitrin">
+      <!-- Layer 1: Theme Background + Atmospheric Lighting -->
+      <div class="stage-bg" id="stageBg" aria-hidden="true">
+        <div class="stage-ambient-glow" id="stageGlow"></div>
+        <div class="stage-vignette"></div>
+        <div class="stage-grain"></div>
+      </div>
+
+      <!-- Layer 2: Oversized Display Typography Behind Subject -->
+      <div class="stage-word-wrap" id="layerWord" aria-hidden="true">
+        <span class="stage-word" id="stageWord">KÜTÜK</span>
+      </div>
+
+      <!-- Layer 3: Background Floating Elements (Soft / Blurred Depth Plane) -->
+      <div class="floating-plane plane-back" id="planeBack" aria-hidden="true"></div>
+
+      <!-- Layer 4: Center Hero Cutout Subject -->
+      <div class="hero-subject-wrap" id="layerHero">
+        <div class="hero-rim-glow" id="heroRimGlow" aria-hidden="true"></div>
+        <div class="hero-float-shell" id="heroFloatShell">
+          <img
+            id="heroImg"
+            class="hero-img"
+            src="assets/kutuk-hero.png"
+            alt="Kütük Burger"
+            draggable="false"
+          />
+          <div class="hero-fallback" id="heroFallback" hidden>
+            <span class="fallback-badge">GÖRSEL BEKLENİYOR</span>
+            <strong id="fallbackFilename">assets/kutuk-hero.png</strong>
+          </div>
+        </div>
+        <div class="hero-contact-shadow" aria-hidden="true"></div>
+      </div>
+
+      <!-- Layer 5: Foreground Floating Elements (Sharp Peripheral Parallax Plane) -->
+      <div class="floating-plane plane-front" id="planeFront" aria-hidden="true"></div>
+
+      <!-- Layer 6: Foreground UI Overlay -->
+      <div class="hero-ui">
+        <!-- Left Info Panel -->
+        <div class="info-panel" id="infoPanel">
+          <div class="info-eyebrow" id="infoEyebrow">01 · DANA İMZA SERİSİ</div>
+          <h2 class="info-headline" id="infoHeadline">Kütük Burger</h2>
+          <p class="info-subheadline" id="infoSubheadline">Köz Ateşi, Kasap Sucuk ve Çift Soslu Zirve</p>
+          <p class="info-desc" id="infoDesc">
+            Marine edilmiş ev yapımı dana köftesi, közlenmiş patlıcan, közlenmiş kasap sucuk, kapya biber, karamelize soğan, cheddar, Mexican ve BBQ sos. Patates kızartması ile.
+          </p>
+
+          <!-- Spec / Feature Pills -->
+          <div class="spec-pills" id="infoPills"></div>
+
+          <!-- Portion Switcher + Key Price Metric -->
+          <div class="metric-row">
+            <div class="size-toggle" role="group" aria-label="Gramaj Seçimi">
+              <button type="button" class="size-btn active" data-size="std" id="btnSizeStd">120 GR</button>
+              <button type="button" class="size-btn" data-size="xl" id="btnSizeXl">XL 240 GR</button>
+            </div>
+            <div class="price-block">
+              <span class="price-label">PATATES DAHİL</span>
+              <strong class="price-value" id="infoPrice">₺575</strong>
+            </div>
+          </div>
+
+          <!-- Primary CTA -->
+          <div class="cta-row">
+            <button type="button" class="btn-primary btn-lg" id="heroOrderBtn">
+              WhatsApp ile Sipariş Ver
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+            <a href="#catalog" class="btn-ghost">Tüm Menü</a>
+          </div>
+        </div>
+
+        <!-- Right Glassmorphism Quick-Preview Panel -->
+        <aside class="preview-panel" aria-label="Hızlı Burger Seçici">
+          <div class="preview-header">
+            <span>BUCA MENÜSÜ</span>
+            <span class="preview-tag">5 İMZA</span>
+          </div>
+          <ul class="preview-list" id="previewList"></ul>
+          <button type="button" class="preview-action" id="previewOrderBtn">
+            + Hızlı WhatsApp Sepeti
+          </button>
+        </aside>
+      </div>
+
+      <!-- Bottom Navigation Bar -->
+      <div class="stage-bottom-bar">
+        <div class="counter-block">
+          <span class="counter-current" id="counterCurrent">01</span>
+          <span class="counter-sep">/</span>
+          <span class="counter-total" id="counterTotal">05</span>
+        </div>
+
+        <div class="thumb-nav-wrap">
+          <button type="button" class="nav-arrow" id="prevBtn" aria-label="Önceki Burger">←</button>
+          <div class="thumb-track" id="thumbTrack" role="tablist" aria-label="Burger Seçenekleri"></div>
+          <button type="button" class="nav-arrow" id="nextBtn" aria-label="Sonraki Burger">→</button>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <span class="progress-fill" id="progressFill"></span>
+          </div>
+          <span class="swipe-hint">Kaydır veya ← → kullan</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION A — SHOWCASE / CATALOG GRID WITH GIANT MARQUEE
+    ========================================================== -->
+    <section id="catalog" class="catalog-section">
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span>ORMAN LEZZETLERİ · KÜTÜK · KERESTE · TESTERE · KÜREK · ÇIRA · İZMİR BUCA ·&nbsp;</span>
+          <span>ORMAN LEZZETLERİ · KÜTÜK · KERESTE · TESTERE · KÜREK · ÇIRA · İZMİR BUCA ·&nbsp;</span>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">BUCA BARINAĞI · TAM FİYAT LİSTESİ</p>
+          <h2 class="section-title">Ateşten Çıkan İmza Burgerler</h2>
+          <p class="section-lead">
+            Tüm burgerlerimiz taze kızartılmış patates eşliğinde servis edilir. Kartlardan birini seçerek 2.5D sahnede yakından inceleyin.
+          </p>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+
+        <!-- Signature Sauces Strip -->
+        <div class="sauces-strip">
+          <div class="sauces-head">
+            <h3>Özel Balta Sosları</h3>
+            <span>Her biri <strong>₺20</strong> · Siparişe eklenebilir</span>
+          </div>
+          <div class="sauces-pills">
+            <span>Çıra Sos</span>
+            <span>Mexican Sos</span>
+            <span>Moskoviç Sos</span>
+            <span>Bernez Sos</span>
+            <span>Barbekü Sos</span>
+            <span>Ranch Sos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION B — EDITORIAL STATEMENT & CREDIBILITY STRIP
+    ========================================================== -->
+    <section id="story" class="editorial-section">
+      <div class="container">
+        <div class="editorial-grid">
+          <div class="editorial-copy">
+            <p class="section-eyebrow">BALTA FELSEFESİ</p>
+            <h2 class="editorial-quote">
+              “Gerçek burger kısayol kabul etmez. Marine edilmiş et, köz kokusu ve sıfırdan hazırlanan orman sosları.”
+            </h2>
+          </div>
+          <div class="trust-metrics">
+            <div class="metric-card">
+              <strong>36+</strong>
+              <span>Türkiye Genelinde Barınak</span>
+            </div>
+            <div class="metric-card">
+              <strong>100%</strong>
+              <span>Günlük Marine Dana & Tavuk</span>
+            </div>
+            <div class="metric-card">
+              <strong>6 Sos</strong>
+              <span>Özel Tarif Balta Sosları</span>
+            </div>
+            <div class="metric-card">
+              <strong>₺0</strong>
+              <span>Doğrudan WhatsApp Komisyonu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION C — CLOSING CTA & DIRECT ORDER BANNER
+    ========================================================== -->
+    <section id="order-cta" class="closing-cta-section">
+      <div class="container">
+        <div class="closing-banner">
+          <div class="closing-content">
+            <p class="section-eyebrow">BUCA MENDERES CADDESİ · GEL-AL & PAKET</p>
+            <h2>Aracı Yok. Beklemek Yok. Sıcak Balta Burger Kapında.</h2>
+            <p>
+              Gel-Al veya Buca içi paket siparişini saniyeler içinde oluştur, tek tıkla doğrudan Buca Barınağı WhatsApp hattına ilet.
+            </p>
+          </div>
+          <div class="closing-actions">
+            <button type="button" class="btn-primary btn-lg" id="closingOrderBtn">
+              WhatsApp Siparişi Oluştur →
+            </button>
+            <a href="tel:+905016243535" class="btn-ghost btn-lg">
+              0501 624 35 35
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SECTION D — MINIMAL FOOTER
+  ========================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>BALTA BURGER · İZMİR BUCA</strong>
+        <p>Orman Lezzetleri · Menderes Mah., Menderes Cd. 64/b, 35000 Buca / İzmir</p>
+      </div>
+      <div class="footer-meta">
+        <div>
+          <span class="meta-label">Çalışma Saatleri</span>
+          <p>Her Gün · 11:00 – 02:00</p>
+        </div>
+        <div>
+          <span class="meta-label">Şube Hattı & WhatsApp</span>
+          <p><a href="tel:+905016243535">0501 624 35 35</a></p>
+        </div>
+        <div>
+          <span class="meta-label">Bağlantılar</span>
+          <p>
+            <a href="#hero">Vitrin</a> ·
+            <a href="#catalog">Menü</a> ·
+            <a href="https://maps.google.com/?q=Menderes+Cd+64/b+Buca+Izmir" target="_blank" rel="noopener">Yol Tarifi</a>
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Balta Burger Buca Showcase Konsepti</span>
+      <span>Fiyatlar İzmir şube güncel menüsüne göre düzenlenmiştir.</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE WHATSAPP ORDER MODAL
+  ========================================================== -->
+  <div class="modal-backdrop" id="orderModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow">KOMİSYONSUZ DOĞRUDAN SİPARİŞ</span>
+          <h3 id="modalTitle">Buca Barınağı WhatsApp Siparişi</h3>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Kapat">✕</button>
+      </div>
+
+      <form id="orderForm" class="modal-body">
+        <div class="form-group">
+          <label for="orderBurgerSelect">Burger Seçimi</label>
+          <select id="orderBurgerSelect" name="burger"></select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="orderSizeSelect">Porsiyon</label>
+            <select id="orderSizeSelect" name="size">
+              <option value="std">Standart (120g / 160g)</option>
+              <option value="xl">XL Duble (240g / 320g)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="orderQtyInput">Adet</label>
+            <input id="orderQtyInput" type="number" min="1" max="15" value="1" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Ekstra Balta Sosu (+₺20 / adet)</label>
+          <div class="sauce-checks" id="sauceChecks">
+            <label><input type="checkbox" value="Çıra Sos" /> Çıra Sos</label>
+            <label><input type="checkbox" value="Mexican Sos" /> Mexican Sos</label>
+            <label><input type="checkbox" value="Moskoviç Sos" /> Moskoviç Sos</label>
+            <label><input type="checkbox" value="Bernez Sos" /> Bernez Sos</label>
+            <label><input type="checkbox" value="Barbekü Sos" /> Barbekü Sos</label>
+            <label><input type="checkbox" value="Ranch Sos" /> Ranch Sos</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="orderTypeSelect">Teslimat Türü</label>
+            <select id="orderTypeSelect">
+              <option value="Gel-Al (Şubeden Teslim)">Gel-Al (Şubeden Teslim)</option>
+              <option value="Buca Paket Servis">Buca Paket Servis</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="orderNameInput">Adınız</label>
+            <input id="orderNameInput" type="text" placeholder="Örn: Emal" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="orderNoteInput">Adres veya Sipariş Notu</label>
+          <input id="orderNoteInput" type="text" placeholder="Örn: Turşusuz olsun / Menderes Mah. No:..." />
+        </div>
+
+        <div class="modal-summary">
+          <div>
+            <span>Tahmini Toplam</span>
+            <strong id="modalTotal">₺575</strong>
+          </div>
+          <button type="submit" class="btn-primary btn-lg">
+            WhatsApp'ta Gönder →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
