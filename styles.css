@@ -1,6 +1,6 @@
 /* ==========================================================================
-   BALTA BURGER — 2.5D CINEMATIC SHOWCASE STYLESHEET
-   Strict alpha transparency, 60fps GPU transforms, zero horizontal overflow
+   BALTA BURGER — 2.5D CINEMATIC SHOWCASE STYLESHEET (COMPLETE)
+   Strict alpha transparency, 60fps GPU transforms, desktop & mobile fixed
 ========================================================================== */
 
 :root {
@@ -25,6 +25,13 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+/* Guarantee HTML [hidden] always overrides flex/grid rules */
+[hidden],
+.hero-fallback[hidden],
+.modal-backdrop[hidden] {
+  display: none !important;
 }
 
 html {
@@ -1356,10 +1363,6 @@ button {
   padding: 20px;
 }
 
-.modal-backdrop[hidden] {
-  display: none;
-}
-
 .modal-card {
   width: min(540px, 100%);
   max-height: 92vh;
@@ -1500,6 +1503,13 @@ button {
 }
 
 @media (max-width: 780px) {
+  .navbar {
+    background: rgba(11, 9, 8, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 12px 16px;
+  }
+
   .nav-links,
   .status-pill {
     display: none;
@@ -1510,45 +1520,118 @@ button {
     min-height: 100svh;
   }
 
-  .stage-word {
-    font-size: 29vw;
-    transform: translate3d(0, -44%, 0);
+  /* Anchor giant background keyword directly behind the burger */
+  .stage-word-wrap {
+    align-items: start;
+    padding-top: 128px;
   }
 
+  .stage-word {
+    font-size: 27vw;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Give top sesame bun clean clearance below fixed navbar */
   .hero-subject-wrap {
     position: relative;
-    padding-top: 82px;
-    min-height: 310px;
+    padding-top: 86px;
+    padding-bottom: 10px;
+    min-height: 295px;
   }
 
   .hero-float-shell {
-    width: 265px;
-    height: 265px;
+    width: 235px;
+    height: 235px;
     transform: translate3d(0, 0, 0);
   }
 
   .hero-contact-shadow {
     bottom: 8px;
+    width: 190px;
   }
 
+  /* Confine floating accents neatly around the burger edges, never over buttons */
+  .plane-back,
+  .plane-front {
+    height: 340px;
+    bottom: auto;
+    z-index: 3;
+  }
+
+  .float-item {
+    width: calc(var(--size, 150px) * 0.5);
+    height: calc(var(--size, 150px) * 0.5);
+  }
+
+  .plane-front .float-item img {
+    opacity: 0.78;
+  }
+
+  .plane-back .float-item:nth-child(1) { top: 36%; left: 14%; }
+  .plane-back .float-item:nth-child(2) { top: 76%; left: 86%; }
+  .plane-front .float-item:nth-child(1) { top: 30%; left: 86%; }
+  .plane-front .float-item:nth-child(2) { top: 80%; left: 14%; }
+
   .hero-ui {
-    padding: 8px 20px 10px;
+    padding: 8px 18px 10px;
   }
 
   .info-panel {
     width: 100%;
   }
 
+  /* Single-line CTA buttons */
+  .cta-row {
+    gap: 8px;
+  }
+
+  .cta-row .btn-primary {
+    flex: 1;
+    padding: 13px 16px;
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+
+  .cta-row .btn-ghost {
+    padding: 13px 15px;
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+
+  /* Fit all 5 circular thumbnails + both arrows cleanly on 360px+ screens */
   .stage-bottom-bar {
     grid-template-columns: 1fr;
     justify-items: center;
-    padding-bottom: 24px;
+    gap: 10px;
+    padding: 12px 12px 24px;
   }
 
   .counter-block,
   .progress-wrap {
     justify-self: center;
     align-items: center;
+  }
+
+  .thumb-nav-wrap {
+    gap: 8px;
+    max-width: 100%;
+  }
+
+  .thumb-track {
+    gap: 6px;
+  }
+
+  .thumb-btn {
+    width: 40px;
+    height: 40px;
+    padding: 3px;
+  }
+
+  .nav-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 0.88rem;
+    flex-shrink: 0;
   }
 
   .form-row,
